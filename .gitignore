@@ -38,6 +38,9 @@ yarn-error.*
 playwright-report/
 test-results/
 
+# vercel
+.vercel/
+
 # typescript
 *.tsbuildinfo
 
@@ -46,3 +49,4 @@ example
 # generated native folders
 /ios
 /android
+.vercel

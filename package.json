@@ -40,7 +40,7 @@
     "vitest": "^4.1.12"
   },
   "engines": {
-    "node": ">=22.13.0"
+    "node": "22.x"
   },
   "scripts": {
     "start": "NODE_OPTIONS='--require ./scripts/node-compat.cjs' expo start",
