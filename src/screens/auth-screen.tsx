@@ -29,7 +29,14 @@ export function AuthScreen() {
     try {
       await signInAsGuest(nickname);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Guest sign-in failed');
+      const msg = err instanceof Error ? err.message : 'Guest sign-in failed';
+      if (msg.toLowerCase().includes('anonymous')) {
+        setError(
+          'Guest sign-in needs Anonymous Sign-Ins enabled in Supabase Dashboard -> Authentication -> Sign In / Providers. You can also use Sign Up / Sign In right now.',
+        );
+      } else {
+        setError(msg);
+      }
     } finally {
       setBusy(false);
     }
